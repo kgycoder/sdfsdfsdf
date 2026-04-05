@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NEXUS STRIKE — Tactical 5v5</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body>
+
+<!-- ═══ HUD ═══ -->
+<div id="hud">
+
+  <!-- 크로스헤어 -->
+  <div id="crosshair">
+    <div class="ch-line ch-t"></div>
+    <div class="ch-line ch-b"></div>
+    <div class="ch-line ch-l"></div>
+    <div class="ch-line ch-r"></div>
+    <div class="ch-dot"></div>
+  </div>
+
+  <!-- 히트 마커 -->
+  <div id="hit-marker"></div>
+
+  <!-- 피해 비네트 -->
+  <div id="damage-vignette"></div>
+
+  <!-- 킬 보너스 -->
+  <div id="kill-bonus"></div>
+
+  <!-- 장전 바 -->
+  <div id="reload-bar-wrap"><div id="reload-bar"></div></div>
+
+  <!-- 상단 HUD -->
+  <div id="hud-top">
+    <!-- 머니 -->
+    <div id="money-display">
+      <div class="hud-label">MONEY</div>
+      <div id="money-val">$800</div>
+    </div>
+
+    <!-- 스코어 + 라운드 -->
+    <div style="display:flex;flex-direction:column;align-items:center;gap:6px">
+      <div class="score-block">
+        <div class="score-num team-a" id="score-a">0</div>
+        <div class="score-divider">:</div>
+        <div class="score-num team-b" id="score-b">0</div>
+      </div>
+      <div id="round-info">
+        <div id="round-label">Round</div>
+        <div id="round-val">1 / 24</div>
+      </div>
+      <div id="team-bars"></div>
+    </div>
+
+    <!-- 타이머 -->
+    <div id="round-timer">1:30</div>
+  </div>
+
+  <!-- 하단 HUD -->
+  <div id="hud-bottom">
+    <!-- 체력 / 방어구 -->
+    <div class="hud-panel">
+      <div class="hud-label">HEALTH</div>
+      <div class="hud-val" id="hp-val">100</div>
+      <div id="hp-bar-wrap"><div id="hp-bar" style="width:100%"></div></div>
+      <div id="armor-bar-wrap"><div id="armor-bar" style="width:0%"></div></div>
+      <div class="hud-sub">ARMOR &nbsp; <span id="armor-val">0</span></div>
+    </div>
+
+    <!-- 킬 / 데스 -->
+    <div class="hud-panel" style="text-align:center;min-width:80px">
+      <div class="hud-label">K / D</div>
+      <div style="font-size:18px;color:#fff;font-weight:700">
+        <span id="kd-k">0</span> <span style="color:#444">/</span> <span id="kd-d">0</span>
+      </div>
+    </div>
+
+    <!-- 무기 / 탄약 -->
+    <div class="hud-panel" id="ammo-panel" style="text-align:right">
+      <div class="hud-label">AMMO</div>
+      <div class="hud-val" id="ammo-val">30</div>
+      <div id="ammo-reserve">/ 90</div>
+      <div id="weapon-name">CLASSIC</div>
+    </div>
+  </div>
+
+  <!-- 킬피드 -->
+  <div id="killfeed"></div>
+
+  <!-- 미니맵 -->
+  <div id="minimap"></div>
+
+  <!-- 라운드 배너 -->
+  <div id="round-banner">
+    <div id="round-banner-title">ROUND 1</div>
+    <div id="round-banner-sub"></div>
+  </div>
+
+  <!-- 웨이브 (재사용) -->
+  <div id="wave-announce" style="display:none"></div>
+
+</div>
+
+<!-- ═══ 사망 오버레이 ═══ -->
+<div id="dead-overlay">
+  <div id="dead-text">
+    <h2>ELIMINATED</h2>
+    <p>다음 라운드를 기다리세요</p>
+  </div>
+</div>
+
+<!-- ═══ 포인터락 힌트 ═══ -->
+<div id="lock-hint">클릭하여 게임 재개</div>
+
+<!-- ═══ 구매 메뉴 ═══ -->
+<div id="buy-menu">
+  <h2>Buy Phase</h2>
+  <h1>무기 구매</h1>
+  <div id="buy-money">$800</div>
+  <div class="buy-grid" id="buy-grid"></div>
+  <div id="buy-close-hint">B / ESC — 닫기</div>
+  <button id="buy-close-btn" style="margin-top:16px;padding:10px 32px;background:transparent;border:1px solid rgba(0,200,255,.3);color:rgba(0,200,255,.6);font-family:'Rajdhani',sans-serif;font-size:13px;letter-spacing:3px;cursor:pointer;pointer-events:all">전투 시작</button>
+</div>
+
+<!-- ═══ 게임 오버레이 ═══ -->
+<div id="overlay">
+  <div id="overlay-title" style="color:#00c8ff">NEXUS STRIKE</div>
+  <div id="overlay-sub">전술적 5v5 FPS — 24라운드 선승 13</div>
+  <div id="overlay-stats" style="color:rgba(255,255,255,.4);font-size:13px;margin-bottom:30px;text-align:center;line-height:2">
+    WASD 이동 &nbsp;|&nbsp; 마우스 조준 &nbsp;|&nbsp; 좌클릭 사격<br>
+    R 장전 &nbsp;|&nbsp; 1/2/3 무기 전환 &nbsp;|&nbsp; B 구매 메뉴 &nbsp;|&nbsp; SPACE 점프
+  </div>
+  <button id="overlay-btn">ENTER COMBAT</button>
+</div>
+
+<script type="module" src="main.js"></script>
+</body>
+</html>
